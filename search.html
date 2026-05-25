@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Filter Panel</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fb;
+        padding: 40px 20px;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 24px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Header Section */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+
+      .header-title h2 {
+        font-size: 22px;
+        color: #1a2b49;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .header-title p {
+        font-size: 13px;
+        color: #7a869a;
+      }
+
+      .btn-add {
+        background-color: #044198;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+      }
+
+      .btn-add:hover {
+        background-color: #0a53be;
+      }
+
+      /* Filter Grid Section */
+      .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-group label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #1a2b49;
+      }
+
+      .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .input-wrapper i {
+        position: absolute;
+        left: 12px;
+        color: #7a869a;
+        font-size: 14px;
+      }
+
+      .input-wrapper input {
+        padding-left: 34px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #dfe1e6;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #172b4d;
+        background-color: #fff;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #04419d;
+      }
+
+      input::placeholder {
+        color: #a5adba;
+      }
+
+      /* Action Buttons Section */
+      .actions-wrapper {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .btn-search {
+        background-color: #04419d;
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-search:hover {
+        background-color: #0a53be;
+      }
+
+      .btn-reset {
+        background-color: transparent;
+        color: #42526e;
+        border: 1px solid #dfe1e6;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-reset:hover {
+        background-color: #f4f5f7;
+        color: #172b4d;
+      }
+
+      /* Demo Results Table Style */
+      .results-section {
+        margin-top: 30px;
+        border-top: 1px solid #dfe1e6;
+        padding-top: 20px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid #eaecf0;
+      }
+
+      th {
+        background-color: #f8f9fa;
+        color: #475467;
+        font-weight: 600;
+      }
+
+      .no-results {
+        text-align: center;
+        padding: 20px;
+        color: #7a869a;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Section -->
+      <div class="header">
+        <div class="header-title">
+          <h2>Student Registration</h2>
+          <p>Add, Edit or Delete Student Records</p>
+        </div>
+        <button class="btn-add">
+          <i class="fa-solid fa-plus"></i> Add New Student
+        </button>
+      </div>
+
+      <!-- Filters Section -->
+      <div class="filter-grid">
+        <div class="form-group">
+          <label>Search By Name</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchName"
+              placeholder="Enter student name"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Roll Number</label>
+          <input type="text" id="rollNumber" placeholder="Enter roll number" />
+        </div>
+
+        <div class="form-group">
+          <label>Department</label>
+          <select id="department">
+            <option value="">Select Department</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Electrical Engineering">
+              Electrical Engineering
+            </option>
+            <option value="Mechanical Engineering">
+              Mechanical Engineering
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Course</label>
+          <select id="course">
+            <option value="">Select Course</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="M.Tech">M.Tech</option>
+            <option value="B.Sc">B.Sc</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Status</label>
+          <select id="status">
+            <option value="">Select Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions-wrapper">
+        <button class="btn-search" id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+        <button class="btn-reset" id="resetBtn">
+          <i class="fa-solid fa-arrows-rotate"></i> Reset
+        </button>
+      </div>
+
+      <!-- Demonstration Table to test functionality -->
+    </div>
+
+    <script>
+      // Sample mock dataset for filtering
+      const students = [
+        {
+          name: "John Doe",
+          roll: "101",
+          dept: "Computer Science",
+          course: "B.Tech",
+          status: "Active",
+        },
+        {
+          name: "Jane Smith",
+          roll: "102",
+          dept: "Electrical Engineering",
+          course: "M.Tech",
+          status: "Active",
+        },
+        {
+          name: "Alex Jones",
+          roll: "103",
+          dept: "Computer Science",
+          course: "B.Sc",
+          status: "Inactive",
+        },
+        {
+          name: "Michael Brown",
+          roll: "104",
+          dept: "Mechanical Engineering",
+          course: "B.Tech",
+          status: "Active",
+        },
+        {
+          name: "Emily Davis",
+          roll: "105",
+          dept: "Electrical Engineering",
+          course: "B.Tech",
+          status: "Inactive",
+        },
+      ];
+
+      // DOM Elements
+      const tableBody = document.getElementById("studentTableBody");
+      const noResults = document.getElementById("noResults");
+      const searchBtn = document.getElementById("searchBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const inputName = document.getElementById("searchName");
+      const inputRoll = document.getElementById("rollNumber");
+      const selectDept = document.getElementById("department");
+      const selectCourse = document.getElementById("course");
+      const selectStatus = document.getElementById("status");
+
+      // Render data rows to the table
+      function renderTable(data) {
+        tableBody.innerHTML = "";
+        if (data.length === 0) {
+          noResults.style.display = "block";
+          return;
+        }
+        noResults.style.display = "none";
+
+        data.forEach((student) => {
+          const row = `<tr>
+                <td>${student.name}</td>
+                <td>${student.roll}</td>
+                <td>${student.dept}</td>
+                <td>${student.course}</td>
+                <td>${student.status}</td>
+            </tr>`;
+          tableBody.innerHTML += row;
+        });
+      }
+
+      // Main Filter Logic Execution
+      function filterStudents() {
+        const nameVal = inputName.value.toLowerCase().trim();
+        const rollVal = inputRoll.value.toLowerCase().trim();
+        const deptVal = selectDept.value;
+        const courseVal = selectCourse.value;
+      }
+    </script>
+  </body>
+</html>
